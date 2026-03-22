@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=375, initial-scale=1.0" />
+  <title>Solicitar Visita – AssetPlan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="phone-wrapper">
+
+    <!-- ══════════════════════════════════════
+         SCREEN 1: Preevaluación soft
+    ══════════════════════════════════════ -->
+    <div class="screen active" id="screen-preeval">
+
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <span class="status-time">9:41</span>
+        <div class="status-icons">
+          <img src="https://www.figma.com/api/mcp/asset/145b1f3c-b6f9-4c98-9165-64d6fc923782" alt="Signal" class="icon-signal" />
+          <img src="https://www.figma.com/api/mcp/asset/8df5f3d5-6bc1-44cb-ad9e-47d2cbf82d82" alt="Wifi" class="icon-wifi" />
+          <img src="https://www.figma.com/api/mcp/asset/212f33bf-1628-4c63-bbf5-793b409a602e" alt="Battery" class="icon-battery" />
+        </div>
+      </div>
+
+      <!-- Navbar -->
+      <nav class="navbar">
+        <div class="navbar-logo">
+          <img src="https://www.figma.com/api/mcp/asset/d2879766-2b0b-43eb-9c3f-6d262c05058f" alt="AssetPlan" class="logo-img" />
+        </div>
+        <button class="navbar-menu" aria-label="Menú">
+          <img src="https://www.figma.com/api/mcp/asset/201b0c92-ee2d-422e-8f27-4a4dbe1fe7f0" alt="Menú" />
+        </button>
+        <div class="navbar-divider"></div>
+      </nav>
+
+      <!-- Contenido principal -->
+      <main class="main-content">
+        <h1 class="page-title">Solicitud de visita</h1>
+
+        <!-- Card Unidad -->
+        <div class="card-unidad">
+          <div class="card-header">
+            <p class="card-building">Edificio Carrera Capital</p>
+            <p class="card-address">José Miguel Carrera 68, Santiago</p>
+          </div>
+          <div class="card-body">
+            <div class="card-image-wrapper">
+              <div class="card-image">
+                <img src="https://www.figma.com/api/mcp/asset/341cd455-39ad-482e-ba63-2de487483dd2" alt="Unidad" />
+              </div>
+              <div class="card-op">OP <span class="op-number">37653</span></div>
+            </div>
+            <div class="card-info">
+              <div>
+                <p class="unit-name">Departamento 115</p>
+                <p class="unit-specs">1 Dormitorio | 1 Baño | 41 m²</p>
+              </div>
+              <div class="unit-price-block">
+                <p class="unit-price">$ 460.000</p>
+                <div class="promo-row">
+                  <span class="promo-badge">PROMOCIÓN</span>
+                  <span class="promo-text">Por 3 meses $390.000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verificación de requisitos -->
+        <section class="requirements">
+          <h2 class="requirements-title">Verificación de requisitos</h2>
+
+          <!-- Q1 -->
+          <div class="question-block">
+            <p class="question-text">¿Te mudarás antes del 14 de Abril de 2023?</p>
+            <div class="decision-group" data-question="q1">
+              <button class="btn-decision active" data-value="si" aria-pressed="true">Sí</button>
+              <button class="btn-decision" data-value="no" aria-pressed="false">No</button>
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="question-block">
+            <p class="question-text">¿Entre tú y tu(s) aval(es) tienen un ingreso mayor o igual a $1.840.000?</p>
+            <div class="decision-group" data-question="q2">
+              <button class="btn-decision" data-value="si" aria-pressed="false">Sí</button>
+              <button class="btn-decision active" data-value="no" aria-pressed="true">No</button>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="question-block">
+            <p class="question-text">¿Cuentas con al menos un aval? Este requisito es obligatorio.</p>
+            <div class="decision-group" data-question="q3">
+              <button class="btn-decision active" data-value="si" aria-pressed="true">Sí</button>
+              <button class="btn-decision" data-value="no" aria-pressed="false">No</button>
+            </div>
+          </div>
+
+          <!-- reCAPTCHA -->
+          <div class="captcha-wrapper">
+            <div class="captcha-box" id="captcha-box">
+              <label class="captcha-label">
+                <span class="captcha-checkbox" id="captcha-check" role="checkbox" aria-checked="false" tabindex="0">
+                  <span class="captcha-tick hidden">✓</span>
+                </span>
+                <span class="captcha-text">No soy un robot</span>
+              </label>
+              <div class="captcha-logo">
+                <div class="recaptcha-icon">🔒</div>
+                <p class="recaptcha-brand">reCAPTCHA</p>
+                <p class="recaptcha-links">Privacidad · Términos</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Bar -->
+      <footer class="bottom-bar">
+        <button class="btn-secondary" disabled>Volver</button>
+        <button class="btn-primary" id="btn-continuar-preeval">Continuar</button>
+      </footer>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         SCREEN 2A: Resultado – Cumple requisitos
+    ══════════════════════════════════════ -->
+    <div class="screen" id="screen-pasa">
+
+      <div class="status-bar">
+        <span class="status-time">9:41</span>
+        <div class="status-icons">
+          <img src="https://www.figma.com/api/mcp/asset/145b1f3c-b6f9-4c98-9165-64d6fc923782" alt="Signal" class="icon-signal" />
+          <img src="https://www.figma.com/api/mcp/asset/8df5f3d5-6bc1-44cb-ad9e-47d2cbf82d82" alt="Wifi" class="icon-wifi" />
+          <img src="https://www.figma.com/api/mcp/asset/212f33bf-1628-4c63-bbf5-793b409a602e" alt="Battery" class="icon-battery" />
+        </div>
+      </div>
+
+      <nav class="navbar">
+        <div class="navbar-logo">
+          <img src="https://www.figma.com/api/mcp/asset/d2879766-2b0b-43eb-9c3f-6d262c05058f" alt="AssetPlan" class="logo-img" />
+        </div>
+        <button class="navbar-menu" aria-label="Menú">
+          <img src="https://www.figma.com/api/mcp/asset/201b0c92-ee2d-422e-8f27-4a4dbe1fe7f0" alt="Menú" />
+        </button>
+        <div class="navbar-divider"></div>
+      </nav>
+
+      <main class="main-content centered">
+        <div class="result-icon success-icon">✓</div>
+        <h1 class="result-title">¡Cumples los requisitos!</h1>
+        <p class="result-subtitle">Puedes solicitar una visita para conocer el departamento. Elige una fecha y hora que te acomode.</p>
+
+        <div class="card-unidad mini-card">
+          <div class="card-header">
+            <p class="card-building">Edificio Carrera Capital</p>
+            <p class="card-address">José Miguel Carrera 68, Santiago</p>
+          </div>
+          <div class="card-body">
+            <div class="card-image-wrapper">
+              <div class="card-image">
+                <img src="https://www.figma.com/api/mcp/asset/341cd455-39ad-482e-ba63-2de487483dd2" alt="Unidad" />
+              </div>
+              <div class="card-op">OP <span class="op-number">37653</span></div>
+            </div>
+            <div class="card-info">
+              <div>
+                <p class="unit-name">Departamento 115</p>
+                <p class="unit-specs">1 Dormitorio | 1 Baño | 41 m²</p>
+              </div>
+              <div class="unit-price-block">
+                <p class="unit-price">$ 460.000</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist">
+          <div class="check-item ok"><span class="check-icon">✓</span> Fecha de mudanza dentro del plazo</div>
+          <div class="check-item ok"><span class="check-icon">✓</span> Ingresos suficientes</div>
+          <div class="check-item ok"><span class="check-icon">✓</span> Cuenta con aval</div>
+        </div>
+      </main>
+
+      <footer class="bottom-bar">
+        <button class="btn-secondary" onclick="goTo('screen-preeval')">Volver</button>
+        <button class="btn-primary" onclick="goTo('screen-agendar')">Agendar visita</button>
+      </footer>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         SCREEN 2B: Resultado – No cumple
+    ══════════════════════════════════════ -->
+    <div class="screen" id="screen-no-pasa">
+
+      <div class="status-bar">
+        <span class="status-time">9:41</span>
+        <div class="status-icons">
+          <img src="https://www.figma.com/api/mcp/asset/145b1f3c-b6f9-4c98-9165-64d6fc923782" alt="Signal" class="icon-signal" />
+          <img src="https://www.figma.com/api/mcp/asset/8df5f3d5-6bc1-44cb-ad9e-47d2cbf82d82" alt="Wifi" class="icon-wifi" />
+          <img src="https://www.figma.com/api/mcp/asset/212f33bf-1628-4c63-bbf5-793b409a602e" alt="Battery" class="icon-battery" />
+        </div>
+      </div>
+
+      <nav class="navbar">
+        <div class="navbar-logo">
+          <img src="https://www.figma.com/api/mcp/asset/d2879766-2b0b-43eb-9c3f-6d262c05058f" alt="AssetPlan" class="logo-img" />
+        </div>
+        <button class="navbar-menu" aria-label="Menú">
+          <img src="https://www.figma.com/api/mcp/asset/201b0c92-ee2d-422e-8f27-4a4dbe1fe7f0" alt="Menú" />
+        </button>
+        <div class="navbar-divider"></div>
+      </nav>
+
+      <main class="main-content centered">
+        <div class="result-icon fail-icon">✕</div>
+        <h1 class="result-title">No cumples los requisitos mínimos</h1>
+        <p class="result-subtitle">Por el momento no es posible continuar con la solicitud de visita. Puedes revisar otras propiedades o mejorar tu perfil de arrendatario.</p>
+
+        <div class="checklist" id="fail-checklist"></div>
+
+        <div class="info-box">
+          <p class="info-box-text">¿Tienes dudas? Nuestro equipo puede orientarte para mejorar tu postulación.</p>
+        </div>
+      </main>
+
+      <footer class="bottom-bar">
+        <button class="btn-secondary" onclick="goTo('screen-preeval')">Revisar</button>
+        <button class="btn-primary" onclick="goTo('screen-preeval')">Ver otras unidades</button>
+      </footer>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         SCREEN 3: Agendar visita
+    ══════════════════════════════════════ -->
+    <div class="screen" id="screen-agendar">
+
+      <div class="status-bar">
+        <span class="status-time">9:41</span>
+        <div class="status-icons">
+          <img src="https://www.figma.com/api/mcp/asset/145b1f3c-b6f9-4c98-9165-64d6fc923782" alt="Signal" class="icon-signal" />
+          <img src="https://www.figma.com/api/mcp/asset/8df5f3d5-6bc1-44cb-ad9e-47d2cbf82d82" alt="Wifi" class="icon-wifi" />
+          <img src="https://www.figma.com/api/mcp/asset/212f33bf-1628-4c63-bbf5-793b409a602e" alt="Battery" class="icon-battery" />
+        </div>
+      </div>
+
+      <nav class="navbar">
+        <div class="navbar-logo">
+          <img src="https://www.figma.com/api/mcp/asset/d2879766-2b0b-43eb-9c3f-6d262c05058f" alt="AssetPlan" class="logo-img" />
+        </div>
+        <button class="navbar-menu" aria-label="Menú">
+          <img src="https://www.figma.com/api/mcp/asset/201b0c92-ee2d-422e-8f27-4a4dbe1fe7f0" alt="Menú" />
+        </button>
+        <div class="navbar-divider"></div>
+      </nav>
+
+      <main class="main-content">
+        <h1 class="page-title">Elige una fecha</h1>
+
+        <!-- Mini card -->
+        <div class="card-unidad mini-card">
+          <div class="card-header">
+            <p class="card-building">Edificio Carrera Capital</p>
+            <p class="card-address">José Miguel Carrera 68, Santiago</p>
+          </div>
+          <div class="card-body">
+            <div class="card-image-wrapper">
+              <div class="card-image">
+                <img src="https://www.figma.com/api/mcp/asset/341cd455-39ad-482e-ba63-2de487483dd2" alt="Unidad" />
+              </div>
+              <div class="card-op">OP <span class="op-number">37653</span></div>
+            </div>
+            <div class="card-info">
+              <div>
+                <p class="unit-name">Departamento 115</p>
+                <p class="unit-specs">1 Dormitorio | 1 Baño | 41 m²</p>
+              </div>
+              <div class="unit-price-block">
+                <p class="unit-price">$ 460.000</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calendario -->
+        <div class="calendar-section">
+          <div class="calendar-header">
+            <button class="cal-nav" id="cal-prev">‹</button>
+            <span class="cal-month-year" id="cal-label"></span>
+            <button class="cal-nav" id="cal-next">›</button>
+          </div>
+          <div class="calendar-grid">
+            <div class="cal-weekday">Lu</div>
+            <div class="cal-weekday">Ma</div>
+            <div class="cal-weekday">Mi</div>
+            <div class="cal-weekday">Ju</div>
+            <div class="cal-weekday">Vi</div>
+            <div class="cal-weekday">Sá</div>
+            <div class="cal-weekday">Do</div>
+          </div>
+          <div class="calendar-days" id="calendar-days"></div>
+        </div>
+
+        <!-- Horarios -->
+        <div class="time-section" id="time-section" style="display:none">
+          <h3 class="time-title">Selecciona un horario</h3>
+          <div class="time-grid" id="time-grid">
+            <button class="btn-time" data-time="09:00">09:00</button>
+            <button class="btn-time" data-time="10:00">10:00</button>
+            <button class="btn-time" data-time="11:00">11:00</button>
+            <button class="btn-time" data-time="12:00" disabled>12:00</button>
+            <button class="btn-time" data-time="14:00">14:00</button>
+            <button class="btn-time" data-time="15:00">15:00</button>
+            <button class="btn-time" data-time="16:00">16:00</button>
+            <button class="btn-time" data-time="17:00" disabled>17:00</button>
+          </div>
+        </div>
+      </main>
+
+      <footer class="bottom-bar">
+        <button class="btn-secondary" onclick="goTo('screen-pasa')">Volver</button>
+        <button class="btn-primary" id="btn-confirmar" disabled>Confirmar</button>
+      </footer>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         SCREEN 4: Confirmación
+    ══════════════════════════════════════ -->
+    <div class="screen" id="screen-confirmacion">
+
+      <div class="status-bar">
+        <span class="status-time">9:41</span>
+        <div class="status-icons">
+          <img src="https://www.figma.com/api/mcp/asset/145b1f3c-b6f9-4c98-9165-64d6fc923782" alt="Signal" class="icon-signal" />
+          <img src="https://www.figma.com/api/mcp/asset/8df5f3d5-6bc1-44cb-ad9e-47d2cbf82d82" alt="Wifi" class="icon-wifi" />
+          <img src="https://www.figma.com/api/mcp/asset/212f33bf-1628-4c63-bbf5-793b409a602e" alt="Battery" class="icon-battery" />
+        </div>
+      </div>
+
+      <nav class="navbar">
+        <div class="navbar-logo">
+          <img src="https://www.figma.com/api/mcp/asset/d2879766-2b0b-43eb-9c3f-6d262c05058f" alt="AssetPlan" class="logo-img" />
+        </div>
+        <button class="navbar-menu" aria-label="Menú">
+          <img src="https://www.figma.com/api/mcp/asset/201b0c92-ee2d-422e-8f27-4a4dbe1fe7f0" alt="Menú" />
+        </button>
+        <div class="navbar-divider"></div>
+      </nav>
+
+      <main class="main-content centered">
+        <div class="success-animation">
+          <div class="success-circle">
+            <span class="success-check">✓</span>
+          </div>
+        </div>
+
+        <h1 class="result-title">¡Visita agendada!</h1>
+        <p class="result-subtitle">Tu visita ha sido confirmada. Te enviaremos un recordatorio por correo y WhatsApp.</p>
+
+        <div class="confirm-card">
+          <div class="confirm-row">
+            <span class="confirm-label">Propiedad</span>
+            <span class="confirm-value">Departamento 115</span>
+          </div>
+          <div class="confirm-divider"></div>
+          <div class="confirm-row">
+            <span class="confirm-label">Edificio</span>
+            <span class="confirm-value">Carrera Capital</span>
+          </div>
+          <div class="confirm-divider"></div>
+          <div class="confirm-row">
+            <span class="confirm-label">Fecha</span>
+            <span class="confirm-value" id="confirm-date">—</span>
+          </div>
+          <div class="confirm-divider"></div>
+          <div class="confirm-row">
+            <span class="confirm-label">Hora</span>
+            <span class="confirm-value" id="confirm-time">—</span>
+          </div>
+          <div class="confirm-divider"></div>
+          <div class="confirm-row">
+            <span class="confirm-label">Dirección</span>
+            <span class="confirm-value">José Miguel Carrera 68, Santiago</span>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <p class="info-box-text">Un ejecutivo de AssetPlan se pondrá en contacto contigo para coordinar los detalles.</p>
+        </div>
+      </main>
+
+      <footer class="bottom-bar single">
+        <button class="btn-primary full-width" onclick="goTo('screen-preeval')">Volver al inicio</button>
+      </footer>
+    </div>
+
+  </div><!-- end phone-wrapper -->
+
+  <script src="app.js"></script>
+</body>
+</html>
